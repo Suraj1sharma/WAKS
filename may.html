@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>KALI CERAMIC LLP - Weighbridge Kiosk</title>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <style>
+       * {
+           margin: 0;
+           padding: 0;
+           box-sizing: border-box;
+           font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+       }
+       
+       body {
+           background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+           background-attachment: fixed;
+           color: #333;
+           min-height: 100vh;
+           display: flex;
+           justify-content: center;
+           align-items: center;
+           padding: 20px;
+       }
+       
+       .kiosk-container {
+           width: 100%;
+           max-width: 1200px;
+           background: rgba(255, 255, 255, 0.95);
+           border-radius: 20px;
+           overflow: hidden;
+           box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+       }
+       
+       .header {
+           display: flex;
+           justify-content: space-between;
+           align-items: center;
+           padding: 20px;
+           background: #2c3e50;
+           color: white;
+       }
+       
+       .header-left {
+           display: flex;
+           align-items: center;
+           gap: 15px;
+       }
+       
+       .back-btn {
+           background: #34495e;
+           border: none;
+           color: white;
+           width: 50px;
+           height: 50px;
+           border-radius: 50%;
+           cursor: pointer;
+           display: flex;
+           justify-content: center;
+           align-items: center;
+           font-size: 18px;
+           transition: all 0.3s;
+       }
+       
+       .back-btn:hover {
+           background: #1abc9c;
+           transform: scale(1.05);
+       }
+       
+       .company-info {
+           display: flex;
+           align-items: center;
+           gap: 15px;
+       }
+       
+       .logo {
+           width: 60px;
+           height: 60px;
+           background: #1abc9c;
+           border-radius: 50%;
+           display: flex;
+           justify-content: center;
+           align-items: center;
+           font-size: 24px;
+           font-weight: bold;
+           color: white;
+       }
+       
+       .company-name {
+           font-size: 1.8em;
+           font-weight: bold;
+       }
+       
+       .subtitle {
+           font-size: 0.9em;
+           opacity: 0.8;
+       }
+       
+       .history-btn {
+           background: #1abc9c;
+           border: none;
+           color: white;
+           padding: 12px 20px;
+           border-radius: 50px;
+           cursor: pointer;
+           display: flex;
+           align-items: center;
+           gap: 8px;
+           font-size: 16px;
+           font-weight: bold;
+           transition: all 0.3s;
+       }
+       
+       .history-btn:hover {
+           background: #16a085;
+           transform: scale(1.05);
+       }
+       
+       .timer {
+           background: #e74c3c;
+           color: white;
+           text-align: center;
+           padding: 10px;
+           font-weight: bold;
+       }
+       
+       .tts-controls {
+           position: absolute;
+           top: 20px;
+           right: 20px;
+           display: flex;
+           gap: 10px;
+       }
+       
+       .tts-btn {
+           background: #3498db;
+           border: none;
+           color: white;
+           width: 50px;
+           height: 50px;
+           border-radius: 50%;
+           cursor: pointer;
+           display: flex;
+           justify-content: center;
+           align-items: center;
+           font-size: 18px;
+           transition: all 0.3s;
+       }
+       
+       .tts-btn.mute {
+           background: #e74c3c;
+       }
+       
+       .tts-btn:hover {
+           transform: scale(1.1);
+       }
+       
+       .main-content {
+           padding: 30px;
+       }
+       
+       .screen-container {
+           position: relative;
+           min-height: 600px;
+       }
+       
+       .screen {
+           display: none;
+           flex-direction: column;
+           align-items: center;
+           gap: 30px;
+           animation: fadeIn 0.5s;
+       }
+       
+       .screen.active {
+           display: flex;
+       }
+       
+       h2 {
+           font-size: 2em;
+           color: #2c3e50;
+           text-align: center;
+           margin-bottom: 20px;
+       }
+       
+       .language-options {
+           display: flex;
+           flex-wrap: wrap;
+           justify-content: center;
+           gap: 20px;
+           width: 100%;
+       }
+       
+       .language-btn {
+           padding: 20px 30px;
+           border: none;
+           border-radius: 15px;
+           font-size: 1.5em;
+           font-weight: bold;
+           cursor: pointer;
+           transition: all 0.3s;
+           display: flex;
+           flex-direction: column;
+           align-items: center;
+           gap: 10px;
+           min-width: 200px;
+       }
+       
+       .hindi-btn {
+           background: #ff9a3c;
+           color: white;
+       }
+       
+       .english-btn {
+           background: #3498db;
+           color: white;
+       }
+       
+       .gujarati-btn {
+           background: #2ecc71;
+           color: white;
+       }
+       
+       .language-btn:hover {
+           transform: translateY(-5px);
+           box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+       }
+       
+       .button-group {
+           display: flex;
+           gap: 30px;
+           flex-wrap: wrap;
+           justify-content: center;
+       }
+       
+       .btn {
+           padding: 20px 40px;
+           border: none;
+           border-radius: 15px;
+           font-size: 1.5em;
+           font-weight: bold;
+           cursor: pointer;
+           transition: all 0.3s;
+           min-width: 250px;
+       }
+       
+       .btn-primary {
+           background: #3498db;
+           color: white;
+       }
+       
+       .btn-warning {
+           background: #e74c3c;
+           color: white;
+       }
+       
+       .btn-success {
+           background: #2ecc71;
+           color: white;
+       }
+       
+       .btn:hover {
+           transform: scale(1.05);
+       }
+       
+       .purpose-buttons {
+           display: grid;
+           grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+           gap: 20px;
+           width: 100%;
+       }
+       
+       .purpose-btn {
+           padding: 25px;
+           border: none;
+           border-radius: 15px;
+           font-size: 1.2em;
+           font-weight: bold;
+           cursor: pointer;
+           transition: all 0.3s;
+           text-align: center;
+       }
+       
+       .purpose-inbound {
+           background: #3498db;
+           color: white;
+       }
+       
+       .purpose-outbound {
+           background: #2ecc71;
+           color: white;
+       }
+       
+       .purpose-btn:hover {
+           transform: translateY(-5px);
+           box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+       }
+       
+       .vehicle-input-group {
+           display: flex;
+           flex-direction: column;
+           gap: 20px;
+           width: 100%;
+           max-width: 600px;
+       }
+       
+       .vehicle-input {
+           padding: 20px;
+           border: 2px solid #3498db;
+           border-radius: 15px;
+           font-size: 1.5em;
+           text-align: center;
+           text-transform: uppercase;
+       }
+       
+       .demo-numbers {
+           display: flex;
+           justify-content: center;
+           gap: 15px;
+       }
+       
+       .demo-btn {
+           padding: 12px 20px;
+           background: #95a5a6;
+           border: none;
+           border-radius: 10px;
+           color: white;
+           cursor: pointer;
+           transition: all 0.3s;
+       }
+       
+       .demo-btn:hover {
+           background: #7f8c8d;
+       }
+       
+       .submit-btn {
+           padding: 20px;
+           background: #2ecc71;
+           border: none;
+           border-radius: 15px;
+           color: white;
+           font-size: 1.5em;
+           font-weight: bold;
+           cursor: pointer;
+           transition: all 0.3s;
+       }
+       
+       .submit-btn:hover {
+           background: #27ae60;
+           transform: scale(1.02);
+       }
+       
+       .weight-display {
+           font-size: 4em;
+           font-weight: bold;
+           color: #2c3e50;
+           text-align: center;
+       }
+       
+       .weight-info {
+           font-size: 1.2em;
+           color: #7f8c8d;
+           text-align: center;
+       }
+       
+       .status-indicator {
+           padding: 15px 30px;
+           background: #f1c40f;
+           color: #2c3e50;
+           border-radius: 50px;
+           font-weight: bold;
+           text-align: center;
+       }
+       
+       .input-method-container {
+           display: grid;
+           grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+           gap: 30px;
+           width: 100%;
+       }
+       
+       .input-method {
+           padding: 30px;
+           border-radius: 20px;
+           text-align: center;
+           cursor: pointer;
+           transition: all 0.3s;
+           display: flex;
+           flex-direction: column;
+           align-items: center;
+           gap: 15px;
+       }
+       
+       .voice-recognition {
+           background: #3498db;
+           color: white;
+       }
+       
+       .bill-recognition {
+           background: #2ecc71;
+           color: white;
+       }
+       
+       .ai-interaction {
+           background: #9b59b6;
+           color: white;
+       }
+       
+       .input-method:hover {
+           transform: translateY(-10px);
+           box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+       }
+       
+       .input-method i {
+           font-size: 3em;
+       }
+       
+       .input-group {
+           display: flex;
+           flex-direction: column;
+           gap: 20px;
+           width: 100%;
+           max-width: 600px;
+           align-items: center;
+       }
+       
+       .input-label {
+           font-size: 1.2em;
+           text-align: center;
+           color: #7f8c8d;
+       }
+       
+       .recording-indicator {
+           padding: 15px 30px;
+           background: #e74c3c;
+           color: white;
+           border-radius: 50px;
+           font-weight: bold;
+           display: none;
+       }
+       
+       .bill-upload, .phone-slot {
+           padding: 40px;
+           border: 3px dashed #3498db;
+           border-radius: 20px;
+           text-align: center;
+           cursor: pointer;
+           transition: all 0.3s;
+           width: 100%;
+       }
+       
+       .bill-upload:hover, .phone-slot:hover {
+           background: #ecf0f1;
+           transform: scale(1.02);
+       }
+       
+       .bill-upload i, .phone-slot i {
+           font-size: 4em;
+           color: #3498db;
+           margin-bottom: 20px;
+       }
+       
+       .payment-amount-display {
+           font-size: 2.5em;
+           font-weight: bold;
+           color: #2c3e50;
+           text-align: center;
+           padding: 20px;
+           background: #ecf0f1;
+           border-radius: 15px;
+       }
+       
+       .payment-options {
+           display: flex;
+           gap: 30px;
+           flex-wrap: wrap;
+           justify-content: center;
+       }
+       
+       .payment-btn {
+           padding: 25px 40px;
+           border: none;
+           border-radius: 15px;
+           font-size: 1.5em;
+           font-weight: bold;
+           cursor: pointer;
+           transition: all 0.3s;
+           display: flex;
+           align-items: center;
+           gap: 15px;
+           min-width: 200px;
+           justify-content: center;
+       }
+       
+       .cash-btn {
+           background: #2ecc71;
+           color: white;
+       }
+       
+       .upi-btn {
+           background: #9b59b6;
+           color: white;
+       }
+       
+       .payment-btn:hover {
+           transform: scale(1.05);
+       }
+       
+       .slip-preview {
+           width: 100%;
+           max-width: 600px;
+           border: 2px solid #2c3e50;
+           border-radius: 15px;
+           padding: 30px;
+           position: relative;
+           background: white;
+       }
+       
+       .slip-header {
+           text-align: center;
+           margin-bottom: 20px;
+           padding-bottom: 20px;
+           border-bottom: 1px solid #bdc3c7;
+       }
+       
+       .slip-company {
+           font-weight: bold;
+           font-size: 1.5em;
+           color: #2c3e50;
+       }
+       
+       .slip-address {
+           color: #7f8c8d;
+           margin: 5px 0;
+       }
+       
+       .slip-details {
+           width: 100%;
+           border-collapse: collapse;
+       }
+       
+       .slip-details td {
+           padding: 10px;
+           border-bottom: 1px solid #ecf0f1;
+       }
+       
+       .slip-details td:first-child {
+           font-weight: bold;
+           color: #2c3e50;
+       }
+       
+       .slip-footer {
+           text-align: center;
+           margin-top: 20px;
+           padding-top: 20px;
+           border-top: 1px solid #bdc3c7;
+           color: #7f8c8d;
+           font-style: italic;
+       }
+       
+       .slip-stamp {
+           position: absolute;
+           top: 50px;
+           right: 30px;
+           border: 2px solid #e74c3c;
+           padding: 10px;
+           color: #e74c3c;
+           font-weight: bold;
+           transform: rotate(15deg);
+           text-align: center;
+       }
+       
+       .signature-area {
+           display: flex;
+           justify-content: space-between;
+           width: 100%;
+           max-width: 600px;
+           margin-top: 30px;
+       }
+       
+       .signature-box {
+           text-align: center;
+           color: #7f8c8d;
+       }
+       
+       .signature-line {
+           width: 200px;
+           height: 1px;
+           background: #7f8c8d;
+           margin-top: 5px;
+       }
+       
+       .history-filters {
+           display: grid;
+           grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+           gap: 20px;
+           width: 100%;
+           margin-bottom: 30px;
+       }
+       
+       .filter-group {
+           display: flex;
+           flex-direction: column;
+           gap: 10px;
+       }
+       
+       .filter-label {
+           font-weight: bold;
+           color: #2c3e50;
+       }
+       
+       .filter-input {
+           padding: 12px;
+           border: 2px solid #bdc3c7;
+           border-radius: 8px;
+       }
+       
+       .filter-btn {
+           padding: 12px 20px;
+           background: #3498db;
+           border: none;
+           border-radius: 8px;
+           color: white;
+           cursor: pointer;
+           align-self: flex-end;
+           display: flex;
+           align-items: center;
+           gap: 8px;
+       }
+       
+       .summary-stats {
+           display: grid;
+           grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+           gap: 20px;
+           width: 100%;
+           margin-bottom: 30px;
+       }
+       
+       .stat-box {
+           padding: 20px;
+           background: #ecf0f1;
+           border-radius: 15px;
+           text-align: center;
+       }
+       
+       .stat-value {
+           font-size: 2.5em;
+           font-weight: bold;
+           color: #2c3e50;
+       }
+       
+       .stat-label {
+           color: #7f8c8d;
+       }
+       
+       .history-table-container {
+           width: 100%;
+           overflow-x: auto;
+           margin-bottom: 30px;
+       }
+       
+       .history-table {
+           width: 100%;
+           border-collapse: collapse;
+       }
+       
+       .history-table th, .history-table td {
+           padding: 12px 15px;
+           text-align: left;
+           border-bottom: 1px solid #bdc3c7;
+       }
+       
+       .history-table th {
+           background: #2c3e50;
+           color: white;
+       }
+       
+       .history-table tr:nth-child(even) {
+           background: #ecf0f1;
+       }
+       
+       .history-table tr:hover {
+           background: #d6dbdf;
+       }
+       
+       .charges-paid {
+           color: #2ecc71;
+           font-weight: bold;
+       }
+       
+       .charges-na {
+           color: #7f8c8d;
+           font-style: italic;
+       }
+       
+       .fixed-charge-note {
+           padding: 15px;
+           background: #fff3cd;
+           border: 1px solid #ffeaa7;
+           border-radius: 10px;
+           margin-bottom: 20px;
+           text-align: center;
+           font-weight: bold;
+           color: #856404;
+       }
+       
+       .tts-status {
+           position: fixed;
+           bottom: 20px;
+           left: 50%;
+           transform: translateX(-50%);
+           background: rgba(0, 0, 0, 0.7);
+           color: white;
+           padding: 10px 20px;
+           border-radius: 20px;
+           display: none;
+           z-index: 1000;
+       }
+       
+       .gujarati-text {
+           font-family: 'Shruti', 'Sanskrit Text', 'Nirmala UI', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+       }
+       
+       @keyframes fadeIn {
+           from { opacity: 0; }
+           to { opacity: 1; }
+       }
+       
+       @media (max-width: 768px) {
+           .header {
+               flex-direction: column;
+               gap: 15px;
+           }
+           
+           .button-group, .payment-options {
+               flex-direction: column;
+           }
+           
+           .input-method-container {
+               grid-template-columns: 1fr;
+           }
+           
+           .signature-area {
+               flex-direction: column;
+               gap: 20px;
+               align-items: center;
+           }
+           
+           .history-filters {
+               grid-template-columns: 1fr;
+           }
+           
+           .tts-controls {
+               top: 10px;
+               right: 10px;
+           }
+       }
+   </style>
+   <!-- Load Google Fonts for better Gujarati rendering -->
+   <link href="https://fonts.googleapis.com/css2?family=Shruti&display=swap" rel="stylesheet">
+</head>
+<body>
+   <div class="kiosk-container">
+       <div class="header">
+           <div class="header-left">
+               <button class="back-btn" id="backBtn" style="display: none;">
+                   <i class="fas fa-arrow-left"></i>
+               </button>
+               <div class="company-info">
+                   <div class="logo">KC</div>
+                   <div>
+                       <div class="company-name">KALI CERAMIC LLP</div>
+                       <div class="subtitle">Automated Weighbridge System</div>
+                   </div>
+               </div>
+           </div>
+           <button class="history-btn" id="historyBtn">
+               <i class="fas fa-history"></i> <span id="historyBtnText">History</span>
+           </button>
+       </div>
+
+       <div class="timer" id="timer" style="display: none;"><span id="timerText">Auto Return</span>: <span id="countdown">8</span>s</div>
+
+       <div class="tts-controls">
+           <button class="tts-btn" id="speakBtn" title="Read screen content">
+               <i class="fas fa-volume-up"></i>
+           </button>
+           <button class="tts-btn mute" id="muteBtn" title="Mute speech" style="display: none;">
+               <i class="fas fa-volume-mute"></i>
+           </button>
+       </div>
+
+       <div class="tts-status" id="ttsStatus">
+           Text-to-speech is reading the screen content
+       </div>
+
+       <div class="main-content">
+           <div class="screen-container">
+               <!-- Splash Screen -->
+               <div class="screen active" id="splashScreen">
+                   <div class="company-info" style="flex-direction: column; text-align: center;">
+                       <div class="logo" style="width: 80px; height: 80px; font-size: 30px; margin-bottom: 20px;">KC</div>
+                       <div class="company-name" style="font-size: 2.5em;">KALI CERAMIC LLP</div>
+                       <div class="subtitle" style="font-size: 1.2em;">Weighbridge Automation System</div>
+                   </div>
+                   <div class="status-indicator" style="margin-top: 30px;" id="loadingText">
+                       Loading System...
+                   </div>
+               </div>
+
+               <!-- Language Selection Screen -->
+               <div class="screen" id="languageScreen">
+                   <h2>भाषा चुनें / Select Language / ભાષા પસંદ કરો</h2>
+                   <div class="language-options">
+                       <button class="language-btn hindi-btn" onclick="selectLanguage('hindi')">
+                           <i class="fas fa-language"></i>
+                           हिन्दी
+                       </button>
+                       <button class="language-btn english-btn" onclick="selectLanguage('english')">
+                           <i class="fas fa-language"></i>
+                           English
+                       </button>
+                       <button class="language-btn gujarati-btn" onclick="selectLanguage('gujarati')">
+                           <i class="fas fa-language"></i>
+                           ગુજરાતી
+                       </button>
+                   </div>
+               </div>
+
+               <!-- Direction Selection Screen -->
+               <div class="screen" id="directionScreen">
+                   <h2 id="directionTitle">Select Direction</h2>
+                   <div class="button-group">
+                       <button class="btn btn-primary" onclick="selectDirection('IN')" id="inboundBtn">
+                           अंदर / ENTRY / અંદર
+                       </button>
+                       <button class="btn btn-warning" onclick="selectDirection('OUT')" id="outboundBtn">
+                           बाहर / EXIT / બહાર
+                       </button>
+                   </div>
+               </div>
+
+               <!-- Purpose Selection Screen -->
+               <div class="screen" id="purposeScreen">
+                   <h2 id="purposeTitle">Select Purpose</h2>
+                   <div class="purpose-buttons" id="purposeButtons">
+                       <!-- Purpose buttons will be dynamically added here -->
+                   </div>
+               </div>
+
+               <!-- Vehicle Number Entry Screen -->
+               <div class="screen" id="vehicleScreen">
+                   <h2 id="vehicleTitle">Enter Vehicle Number</h2>
+                   <div class="vehicle-input-group">
+                       <input type="text" class="vehicle-input" id="vehicleNumber" placeholder="GJ01AB1234" maxlength="15">
+                       <div class="demo-numbers">
+                           <button class="demo-btn" onclick="setDemoNumber()" id="demoBtn">
+                               DEMO NUMBER
+                           </button>
+                       </div>
+                       <button class="submit-btn" onclick="submitVehicleNumber()" id="submitVehicleBtn">
+                           SUBMIT
+                       </button>
+                   </div>
+               </div>
+
+               <!-- Weight Detection Screen -->
+               <div class="screen" id="weightScreen">
+                   <h2 id="weightTitle">Weight Measurement</h2>
+                   <div class="weight-display" id="weightDisplay">0 KG</div>
+                   <div class="weight-info" id="weightInfo"></div>
+                   <div class="status-indicator" id="weightStatus">Please wait for weight measurement...</div>
+                   <button class="btn btn-primary" onclick="processWeight()" id="processWeightBtn">
+                       Continue
+                   </button>
+               </div>
+
+               <!-- Input Method Selection Screen -->
+               <div class="screen" id="inputMethodScreen">
+                   <h2 id="inputMethodTitle">Provide Supplier & Material Details</h2>
+                   <div class="fixed-charge-note" id="fixedChargeNote">
+                       Fixed Charge: ₹100 if material weight > 0
+                   </div>
+                   <div class="input-method-container">
+                       <div class="input-method voice-recognition" onclick="selectInputMethod('voice')">
+                           <i class="fas fa-microphone"></i>
+                           <h3 id="voiceTitle">Voice Input</h3>
+                           <p id="voiceDesc">Speak supplier and material details</p>
+                       </div>
+                       <div class="input-method bill-recognition" onclick="selectInputMethod('bill')">
+                           <i class="fas fa-receipt"></i>
+                           <h3 id="billTitle">Bill Recognition</h3>
+                           <p id="billDesc">Upload or scan your bill</p>
+                       </div>
+                       <div class="input-method ai-interaction" onclick="selectInputMethod('ai')">
+                           <i class="fas fa-phone-alt"></i>
+                           <h3 id="aiTitle">AI Interaction</h3>
+                           <p id="aiDesc">Talk to our AI assistant</p>
+                       </div>
+                   </div>
+               </div>
+
+               <!-- Voice Input Screen -->
+               <div class="screen" id="voiceInputScreen">
+                   <h2 id="voiceInputTitle">Voice Input</h2>
+                   <div class="input-group">
+                       <div class="input-label" id="voiceInputLabel">Speak clearly into the microphone</div>
+                       <div class="recording-indicator" id="recordingIndicator">
+                           <i class="fas fa-microphone"></i> <span id="recordingText">Recording...</span>
+                       </div>
+                       <button class="btn btn-primary" onclick="startVoiceRecognition()" id="startVoiceBtn">
+                           <i class="fas fa-microphone"></i> <span id="startRecordingText">Start Recording</span>
+                       </button>
+                       <button class="btn btn-success" onclick="processVoiceInput()" style="display:none" id="processVoiceBtn">
+                           <span id="processRecordingText">Process Recording</span>
+                       </button>
+                   </div>
+               </div>
+
+               <!-- Bill Recognition Screen -->
+               <div class="screen" id="billRecognitionScreen">
+                   <h2 id="billRecognitionTitle">Bill Recognition</h2>
+                   <div class="input-group">
+                       <div class="input-label" id="billRecognitionLabel">Upload or scan your bill</div>
+                       <div class="bill-upload" onclick="simulateBillUpload()">
+                           <i class="fas fa-cloud-upload-alt"></i>
+                           <p id="clickToUploadText">Click here to upload bill</p>
+                           <p id="orPlaceBillText">or place bill in the scanner</p>
+                       </div>
+                   </div>
+               </div>
+
+               <!-- AI Interaction Screen -->
+               <div class="screen" id="aiInteractionScreen">
+                   <h2 id="aiInteractionTitle">AI Interaction</h2>
+                   <div class="input-group">
+                       <div class="input-label" id="aiInteractionLabel">Place your phone in the slot to talk to our AI assistant</div>
+                       <div class="phone-slot">
+                           <i class="fas fa-mobile-alt"></i>
+                           <p id="phoneSlotText">Phone slot</p>
+                       </div>
+                       <button class="btn btn-primary" onclick="simulateAIInteraction()" id="simulateAIBtn">
+                           <span id="simulateAIText">Simulate AI Interaction</span>
+                       </button>
+                   </div>
+               </div>
+
+               <!-- Payment Screen -->
+               <div class="screen" id="paymentScreen">
+                   <h2 id="paymentTitle">Payment Required</h2>
+                   <div class="payment-amount-display" id="paymentAmount">
+                       Amount Due: ₹100
+                   </div>
+                   <div class="payment-options">
+                       <button class="payment-btn cash-btn" onclick="processPayment('cash')">
+                           <i class="fas fa-money-bill-wave"></i> <span id="cashPaymentText">Cash</span>
+                       </button>
+                       <button class="payment-btn upi-btn" onclick="processPayment('upi')">
+                           <i class="fas fa-mobile-alt"></i> <span id="upiPaymentText">UPI</span>
+                       </button>
+                   </div>
+               </div>
+
+               <!-- Slip Screen -->
+               <div class="screen" id="slipScreen">
+                   <h2 id="slipTitle">Weighbridge Slip</h2>
+                   <div class="slip-preview" id="slipPreview">
+                       <div class="slip-header">
+                           <div class="slip-company">KALI CERAMIC LLP</div>
+                           <div class="slip-address">Industrial Area, Gandhinagar, Gujarat</div>
+                           <div>WEIGHBRIDGE SLIP</div>
+                       </div>
+                       <table class="slip-details">
+                           <tr>
+                               <td>Slip No:</td>
+                               <td id="slipNumber">WB-2023-00125</td>
+                           </tr>
+                           <tr>
+                               <td>Date & Time:</td>
+                               <td id="slipDateTime">01-Nov-2023 14:30:45</td>
+                           </tr>
+                           <tr>
+                               <td>Vehicle No:</td>
+                               <td id="slipVehicle">GJ01AB1234</td>
+                           </tr>
+                           <tr>
+                               <td>Material:</td>
+                               <td id="slipMaterial">Ceramic Raw Material</td>
+                           </tr>
+                           <tr>
+                               <td>Supplier:</td>
+                               <td id="slipSupplier">ABC Suppliers</td>
+                           </tr>
+                           <tr>
+                               <td>Weight (KG):</td>
+                               <td id="slipWeight">15,250</td>
+                           </tr>
+                           <tr>
+                               <td>Direction:</td>
+                               <td id="slipDirection">INBOUND</td>
+                           </tr>
+                           <tr>
+                               <td>Charges:</td>
+                               <td id="slipCharges">₹100 (Paid)</td>
+                           </tr>
+                       </table>
+                       <div class="slip-footer">
+                           Computer Generated Slip - Valid without signature
+                       </div>
+                       <div class="slip-stamp">
+                           PAID<br>01-NOV-2023
+                       </div>
+                   </div>
+                   <div class="signature-area">
+                       <div class="signature-box">
+                           Driver's Signature
+                           <div class="signature-line"></div>
+                       </div>
+                       <div class="signature-box">
+                           Weighbridge Operator
+                           <div class="signature-line"></div>
+                       </div>
+                   </div>
+                   <button class="btn btn-success" onclick="processCompletion()" id="completeBtn">
+                       <span id="completeText">Process Complete</span>
+                   </button>
+               </div>
+
+               <!-- History Screen -->
+               <div class="screen" id="historyScreen">
+                   <h2 id="historyTitle">Weighbridge History</h2>
+                   <div class="history-filters">
+                       <div class="filter-group">
+                           <div class="filter-label">From Date</div>
+                           <input type="date" class="filter-input" id="fromDate">
+                       </div>
+                       <div class="filter-group">
+                           <div class="filter-label">To Date</div>
+                           <input type="date" class="filter-input" id="toDate">
+                       </div>
+                       <div class="filter-group">
+                           <div class="filter-label">Vehicle Number</div>
+                           <input type="text" class="filter-input" id="filterVehicle" placeholder="e.g. GJ01AB1234">
+                       </div>
+                       <button class="filter-btn" onclick="applyFilters()">
+                           <i class="fas fa-filter"></i> <span id="applyFilterText">Apply Filters</span>
+                       </button>
+                   </div>
+                   <div class="summary-stats">
+                       <div class="stat-box">
+                           <div class="stat-value" id="totalTransactions">128</div>
+                           <div class="stat-label">Total Transactions</div>
+                       </div>
+                       <div class="stat-box">
+                           <div class="stat-value" id="totalWeight">1,856,420</div>
+                           <div class="stat-label">Total Weight (KG)</div>
+                       </div>
+                       <div class="stat-box">
+                           <div class="stat-value" id="totalCharges">₹12,800</div>
+                           <div class="stat-label">Total Charges</div>
+                       </div>
+                   </div>
+                   <div class="history-table-container">
+                       <table class="history-table">
+                           <thead>
+                               <tr>
+                                   <th>Entry Date-Time</th>
+                                   <th>Vehicle No</th>
+                                   <th>Material</th>
+                                   <th>Entry Weight (KG)</th>
+                                   
+                                   <th>Direction</th>
+                                   <th>Charges</th>
+                               </tr>
+                           </thead>
+                           <tbody id="historyTableBody">
+                               <tr>
+                                   <td>01-Nov-2023 14:30</td>
+                                   <td>GJ01AB1234</td>
+                                   <td>Ceramic Raw Material</td>
+                                   <td>15,250</td>
+                                   
+                                   <td>IN</td>
+                                   <td class="charges-paid">₹100</td>
+                               </tr>
+                               <tr>
+                                   <td>01-Nov-2023 12:15</td>
+                                   <td>GJ03CD5678</td>
+                                   <td>Finished Products</td>
+                                   <td>8,750</td>
+                                   
+                                   <td>OUT</td>
+                                   <td class="charges-na">N/A</td>
+                               </tr>
+                               <tr>
+                                   <td>01-Nov-2023 10:40</td>
+                                   <td>GJ05EF9012</td>
+                                   <td>Clay</td>
+                                   <td>12,500</td>
+                                   
+                                   <td>IN</td>
+                                   <td class="charges-paid">₹100</td>
+                               </tr>
+                               <tr>
+                                   <td>31-Oct-2023 16:20</td>
+                                   <td>GJ07GH3456</td>
+                                   <td>Packaging Material</td>
+                                   <td>5,200</td>
+                                   
+                                   <td>IN</td>
+                                   <td class="charges-paid">₹100</td>
+                               </tr>
+                               <tr>
+                                   <td>31-Oct-2023 14:55</td>
+                                   <td>GJ09IJ7890</td>
+                                   <td>Finished Products</td>
+                                   <td>9,800</td>
+                                  
+                                   <td>OUT</td>
+                                   <td class="charges-na">N/A</td>
+                               </tr>
+                           </tbody>
+                       </table>
+                   </div>
+                   <button class="btn btn-primary" onclick="goBack()" id="historyBackBtn">
+                       <i class="fas fa-arrow-left"></i> <span id="backToMainText">Back to Main</span>
+                   </button>
+               </div>
+           </div>
+       </div>
+   </div>
+
+   <script>
+       // Application state
+       const appState = {
+           currentScreen: 'splashScreen',
+           previousScreen: null,
+           language: 'english',
+           direction: null,
+           purpose: null,
+           vehicleNumber: null,
+           weight: 0,
+           material: null,
+           supplier: null,
+           charges: 0,
+           isSpeaking: false,
+           speechSynthesis: window.speechSynthesis,
+           speechUtterance: null,
+           ttsSupported: true
+       };
+
+       // DOM elements
+       const screens = document.querySelectorAll('.screen');
+       const backBtn = document.getElementById('backBtn');
+       const historyBtn = document.getElementById('historyBtn');
+       const timerElement = document.getElementById('timer');
+       const countdownElement = document.getElementById('countdown');
+       const speakBtn = document.getElementById('speakBtn');
+       const muteBtn = document.getElementById('muteBtn');
+       const ttsStatus = document.getElementById('ttsStatus');
+
+       // Check if browser supports speech synthesis
+       function checkTtsSupport() {
+           if (!appState.speechSynthesis) {
+               appState.ttsSupported = false;
+               speakBtn.style.display = 'none';
+               muteBtn.style.display = 'none';
+               console.warn("Speech synthesis not supported in this browser.");
+               return false;
+           }
+           
+           // Check if Indian language voices are available
+           const voices = appState.speechSynthesis.getVoices();
+           const hasHindiVoice = voices.some(voice => voice.lang.includes('hi'));
+           const hasGujaratiVoice = voices.some(voice => voice.lang.includes('gu'));
+           
+           if (!hasHindiVoice || !hasGujaratiVoice) {
+               console.warn("Indian language voices may not be available. Using default voice.");
+           }
+           
+           return true;
+       }
+
+       // Translation data
+       const TRANSLATIONS = {
+           // Button and screen titles
+           'historyBtnText': {
+               'english': 'History',
+               'hindi': 'इतिहास',
+               'gujarati': 'ઇતિહાસ'
+           },
+           'directionTitle': {
+               'english': 'Select Direction',
+               'hindi': 'दिशा चुनें',
+               'gujarati': 'દિશા પસંદ કરો'
+           },
+           'inboundBtn': {
+               'english': 'ENTRY',
+               'hindi': 'अंदर',
+               'gujarati': 'અંદર'
+           },
+           'outboundBtn': {
+               'english': 'EXIT',
+               'hindi': 'बाहर',
+               'gujarati': 'બહાર'
+           },
+           'purposeTitle': {
+               'english': 'Select Purpose',
+               'hindi': 'उद्देश्य चुनें',
+               'gujarati': 'હેતુ પસંદ કરો'
+           },
+           'vehicleTitle': {
+               'english': 'Enter Vehicle Number',
+               'hindi': 'वाहन नंबर दर्ज करें',
+               'gujarati': 'વાહન નંબર દાખલ કરો'
+           },
+           'demoBtn': {
+               'english': 'DEMO NUMBER',
+               'hindi': 'डेमो नंबर',
+               'gujarati': 'ડેમો નંબર'
+           },
+           'submitVehicleBtn': {
+               'english': 'SUBMIT',
+               'hindi': 'जमा करें',
+               'gujarati': 'સબમિટ કરો'
+           },
+           'weightTitle': {
+               'english': 'Weight Measurement',
+               'hindi': 'वजन माप',
+               'gujarati': 'વજન માપ'
+           },
+           'processWeightBtn': {
+               'english': 'Continue',
+               'hindi': 'जारी रखें',
+               'gujarati': 'ચાલુ રાખો'
+           },
+           'inputMethodTitle': {
+               'english': 'Provide Supplier & Material Details',
+               'hindi': 'आपूर्तिकर्ता और सामग्री विवरण दें',
+               'gujarati': 'સપ્લાયર અને સામગ્રીની વિગતો આપો'
+           },
+           'fixedChargeNote': {
+               'english': 'Fixed Charge: ₹100 if material weight > 0',
+               'hindi': 'निश्चित शुल्क: ₹100 यदि सामग्री का वजन > 0',
+               'gujarati': 'નિશ્ચિત ચાર્જ: ₹100 જો સામગ્રીનું વજન > 0'
+           },
+           'voiceTitle': {
+               'english': 'Voice Input',
+               'hindi': 'वॉइस इनपुट',
+               'gujarati': 'અવાજ ઇનપુટ'
+           },
+           'voiceDesc': {
+               'english': 'Speak supplier and material details',
+               'hindi': 'आपूर्तिकर्ता और सामग्री विवरण बोलें',
+               'gujarati': 'સપ્લાયર અને સામગ્રીની વિગતો બોલો'
+           },
+           'billTitle': {
+               'english': 'Bill Recognition',
+               'hindi': 'बिल मान्यता',
+               'gujarati': 'બિલ ઓળખ'
+           },
+           'billDesc': {
+               'english': 'Upload or scan your bill',
+               'hindi': 'अपना बिल अपलोड या स्कैन करें',
+               'gujarati': 'તમારો બિલ અપલોડ અથવા સ્કેન કરો'
+           },
+           'aiTitle': {
+               'english': 'AI Interaction',
+               'hindi': 'एआई इंटरैक्शन',
+               'gujarati': 'AI સંપર્ક'
+           },
+           'aiDesc': {
+               'english': 'Talk to our AI assistant',
+               'hindi': 'हमारे एआई सहायक से बात करें',
+               'gujarati': 'અમારા AI સહાયક સાથે વાત કરો'
+           },
+           'voiceInputTitle': {
+               'english': 'Voice Input',
+               'hindi': 'वॉइस इनपुट',
+               'gujarati': 'અવાજ ઇનપુટ'
+           },
+           'voiceInputLabel': {
+               'english': 'Speak clearly into the microphone',
+               'hindi': 'माइक्रोफोन में स्पष्ट बोलें',
+               'gujarati': 'માઇક્રોફોનમાં સ્પષ્ટ બોલો'
+           },
+           'startRecordingText': {
+               'english': 'Start Recording',
+               'hindi': 'रिकॉर्डिंग शुरू करें',
+               'gujarati': 'રેકોર્ડિંગ શરૂ કરો'
+           },
+           'recordingText': {
+               'english': 'Recording...',
+               'hindi': 'रिकॉर्डिंग...',
+               'gujarati': 'રેકોર્ડિંગ...'
+           },
+           'processRecordingText': {
+               'english': 'Process Recording',
+               'hindi': 'रिकॉर्डिंग प्रक्रिया',
+               'gujarati': 'રેકોર્ડિંગ પ્રક્રિયા'
+           },
+           'billRecognitionTitle': {
+               'english': 'Bill Recognition',
+               'hindi': 'बिल मान्यता',
+               'gujarati': 'બિલ ઓળખ'
+           },
+           'billRecognitionLabel': {
+               'english': 'Upload or scan your bill',
+               'hindi': 'अपना बिल अपलोड या स्कैन करें',
+               'gujarati': 'તમારો બિલ અપલોડ અથવા સ્કેન કરો'
+           },
+           'clickToUploadText': {
+               'english': 'Click here to upload bill',
+               'hindi': 'बिल अपलोड करने के लिए यहां क्लिक करें',
+               'gujarati': 'બિલ અપલોડ કરવા માટે અહીં ક્લિક કરો'
+           },
+           'orPlaceBillText': {
+               'english': 'or place bill in the scanner',
+               'hindi': 'या स्कैनर में बिल रखें',
+               'gujarati': 'અથવા સ્કેનરમાં બિલ મૂકો'
+           },
+           'aiInteractionTitle': {
+               'english': 'AI Interaction',
+               'hindi': 'एआई इंटरैक्शन',
+               'gujarati': 'AI સંપર્ક'
+           },
+           'aiInteractionLabel': {
+               'english': 'Place your phone in the slot to talk to our AI assistant',
+               'hindi': 'हमारे एआई सहायक से बात करने के लिए अपना फोन स्लॉट में रखें',
+               'gujarati': 'અમારા AI સહાયક સાથે વાત કરવા માટે તમારો ફોન સ્લોટમાં મૂકો'
+           },
+           'phoneSlotText': {
+               'english': 'Phone slot',
+               'hindi': 'फोन स्लॉट',
+               'gujarati': 'ફોન સ્લોટ'
+           },
+           'simulateAIText': {
+               'english': 'Simulate AI Interaction',
+               'hindi': 'एआई इंटरैक्शन अनुकरण करें',
+               'gujarati': 'AI સંપર્ક અનુકરણ કરો'
+           },
+           'paymentTitle': {
+               'english': 'Payment Required',
+               'hindi': 'भुगतान आवश्यक',
+               'gujarati': 'ચુકવણી જરૂરી'
+           },
+           'cashPaymentText': {
+               'english': 'Cash',
+               'hindi': 'नकद',
+               'gujarati': 'રોકડ'
+           },
+           'upiPaymentText': {
+               'english': 'UPI',
+               'hindi': 'यूपीआई',
+               'gujarati': 'UPI'
+           },
+           'slipTitle': {
+               'english': 'Weighbridge Slip',
+               'hindi': 'वेटब्रिज स्लिप',
+               'gujarati': 'વેઇબ્રિજ સ્લિપ'
+           },
+           'completeText': {
+               'english': 'Process Complete',
+               'hindi': 'प्रक्रिया पूर्ण',
+               'gujarati': 'પ્રક્રિયા પૂર્ણ'
+           },
+           'historyTitle': {
+               'english': 'Weighbridge History',
+               'hindi': 'वेटब्रिज इतिहास',
+               'gujarati': 'વેઇબ્રિજ ઇતિહાસ'
+           },
+           'applyFilterText': {
+               'english': 'Apply Filters',
+               'hindi': 'फिल्टर लागू करें',
+               'gujarati': 'ફિલ્ટર્સ લાગુ કરો'
+           },
+           'backToMainText': {
+               'english': 'Back to Main',
+               'hindi': 'मुख्य पर वापस',
+               'gujarati': 'મુખ્ય પર પાછા'
+           },
+           'timerText': {
+               'english': 'Auto Return',
+               'hindi': 'स्वत वापसी',
+               'gujarati': 'સ્વત પરત'
+           },
+           'weightStatus': {
+               'english': 'Please wait for weight measurement...',
+               'hindi': 'कृपया वजन माप की प्रतीक्षा करें...',
+               'gujarati': 'કૃપા કરીને વજન માપન માટે રાહ જુઓ...'
+           },
+           'loadingText': {
+               'english': 'Loading System...',
+               'hindi': 'सिस्टम लोड हो रहा है...',
+               'gujarati': 'સિસ્ટમ લોડ થાય છે...'
+           }
+       };
+
+       // Initialize the application
+       function initApp() {
+           // Check TTS support
+           appState.ttsSupported = checkTtsSupport();
+           
+           // Set up event listeners
+           backBtn.addEventListener('click', goBack);
+           historyBtn.addEventListener('click', showHistory);
+           speakBtn.addEventListener('click', readCurrentScreen);
+           muteBtn.addEventListener('click', stopSpeech);
+           
+           // Load voices when they become available
+           if (appState.speechSynthesis) {
+               appState.speechSynthesis.onvoiceschanged = function() {
+                   appState.ttsSupported = checkTtsSupport();
+               };
+           }
+           
+           // Start with splash screen then move to language selection
+           setTimeout(() => {
+               showScreen('languageScreen');
+           }, 3000);
+       }
+
+       // Show a specific screen
+       function showScreen(screenId) {
+           // Hide all screens
+           screens.forEach(screen => {
+               screen.classList.remove('active');
+           });
+           
+           // Show the requested screen
+           const targetScreen = document.getElementById(screenId);
+           if (targetScreen) {
+               targetScreen.classList.add('active');
+               appState.previousScreen = appState.currentScreen;
+               appState.currentScreen = screenId;
+               
+               // Show/hide back button based on screen
+               if (screenId === 'languageScreen' || screenId === 'historyScreen') {
+                   backBtn.style.display = 'none';
+               } else {
+                   backBtn.style.display = 'flex';
+               }
+               
+               // Update UI texts based on selected language
+               updateUITexts(appState.language);
+               
+               // Apply Gujarati font class if needed
+               if (appState.language === 'gujarati') {
+                   document.querySelectorAll('h2, .input-label, .status-indicator, .btn, .purpose-btn, .language-btn, .payment-btn, .stat-label, .filter-label, .slip-preview, .history-table').forEach(el => {
+                       el.classList.add('gujarati-text');
+                   });
+               } else {
+                   document.querySelectorAll('.gujarati-text').forEach(el => {
+                       el.classList.remove('gujarati-text');
+                   });
+               }
+               
+               // Read the screen content if TTS is enabled
+               if (!appState.isSpeaking && appState.ttsSupported) {
+                   readCurrentScreen();
+               }
+           }
+       }
+
+       // Go back to the previous screen
+       function goBack() {
+           if (appState.previousScreen) {
+               showScreen(appState.previousScreen);
+           }
+       }
+
+       // Show history screen
+       function showHistory() {
+           showScreen('historyScreen');
+       }
+
+       // Text-to-speech functionality
+       function readCurrentScreen() {
+           // Stop any ongoing speech
+           stopSpeech();
+           
+           // Get the current active screen
+           const activeScreen = document.querySelector('.screen.active');
+           if (!activeScreen) return;
+           
+           // Extract text content from the screen (excluding buttons and inputs)
+           const elementsToRead = activeScreen.querySelectorAll('h1, h2, h3, p, .input-label, .status-indicator, .weight-display, .weight-info, .slip-preview');
+           let textToSpeak = '';
+           
+           elementsToRead.forEach(element => {
+               if (element.textContent && !element.closest('button') && !element.closest('input')) {
+                   textToSpeak += element.textContent + '. ';
+               }
+           });
+           
+           // If no text found, use a fallback
+           if (!textToSpeak.trim()) {
+               textToSpeak = "Screen content not available.";
+           }
+           
+           // Show TTS status
+           ttsStatus.style.display = 'block';
+           ttsStatus.textContent = appState.language === 'hindi' ? 'पाठ-से-वाणी पढ़ रहा है...' : 
+                                 appState.language === 'gujarati' ? 'ટેક્સટ-ટુ-સ્પીચ વાંચી રહ્યું છે...' : 
+                                 'Text-to-speech is reading the screen content';
+           
+           // Speak the text
+           appState.speechUtterance = new SpeechSynthesisUtterance(textToSpeak);
+           appState.speechUtterance.lang = getLanguageCode(appState.language);
+           appState.speechUtterance.rate = 0.9;
+           appState.speechUtterance.pitch = 1.0;
+           
+           // Try to find an appropriate voice for the language
+           const voices = appState.speechSynthesis.getVoices();
+           const languageCode = getLanguageCode(appState.language);
+           const preferredVoice = voices.find(voice => voice.lang.includes(languageCode));
+           
+           if (preferredVoice) {
+               appState.speechUtterance.voice = preferredVoice;
+           }
+           
+           appState.speechUtterance.onend = function() {
+               appState.isSpeaking = false;
+               speakBtn.style.display = 'flex';
+               muteBtn.style.display = 'none';
+               ttsStatus.style.display = 'none';
+           };
+           
+           appState.speechUtterance.onerror = function(event) {
+               console.error('Speech synthesis error:', event.error);
+               appState.isSpeaking = false;
+               speakBtn.style.display = 'flex';
+               muteBtn.style.display = 'none';
+               ttsStatus.style.display = 'none';
+               
+               // Show error message in status
+               ttsStatus.textContent = appState.language === 'hindi' ? 'टेक्स्ट-टू-स्पीच त्रुटि' : 
+                                     appState.language === 'gujarati' ? 'ટેક્સટ-ટુ-સ્પીચ ભૂલ' : 
+                                     'Text-to-speech error';
+               ttsStatus.style.background = 'rgba(231, 76, 60, 0.7)';
+               setTimeout(() => {
+                   ttsStatus.style.display = 'none';
+                   ttsStatus.style.background = 'rgba(0, 0, 0, 0.7)';
+               }, 3000);
+           };
+           
+           appState.speechSynthesis.speak(appState.speechUtterance);
+           appState.isSpeaking = true;
+           speakBtn.style.display = 'none';
+           muteBtn.style.display = 'flex';
+       }
+
+       // Stop speech synthesis
+       function stopSpeech() {
+           if (appState.speechSynthesis.speaking) {
+               appState.speechSynthesis.cancel();
+               appState.isSpeaking = false;
+               speakBtn.style.display = 'flex';
+               muteBtn.style.display = 'none';
+               ttsStatus.style.display = 'none';
+           }
+       }
+
+       // Get language code for speech synthesis
+       function getLanguageCode(language) {
+           switch(language) {
+               case 'hindi': return 'hi-IN';
+               case 'gujarati': return 'gu-IN';
+               default: return 'en-US';
+           }
+       }
+
+       // Language selection
+       function selectLanguage(lang) {
+           appState.language = lang;
+           showScreen('directionScreen');
+       }
+
+       // Update UI texts based on language
+       function updateUITexts(language) {
+           for (const [elementId, translations] of Object.entries(TRANSLATIONS)) {
+               const element = document.getElementById(elementId);
+               if (element && translations[language]) {
+                   if (elementId === 'vehicleNumber') {
+                       element.placeholder = translations[language];
+                   } else {
+                       element.textContent = translations[language];
+                   }
+               }
+           }
+           
+           // Update vehicle input placeholder based on language
+           const vehicleInput = document.getElementById('vehicleNumber');
+           if (vehicleInput) {
+               if (language === 'hindi') {
+                   vehicleInput.placeholder = 'वाहन नंबर दर्ज करें';
+               } else if (language === 'gujarati') {
+                   vehicleInput.placeholder = 'વાહન નંબર દાખલ કરો';
+               } else {
+                   vehicleInput.placeholder = 'Enter Vehicle Number';
+               }
+           }
+           
+           // Update filter placeholder based on language
+           const filterInput = document.getElementById('filterVehicle');
+           if (filterInput) {
+               if (language === 'hindi') {
+                   filterInput.placeholder = 'जैसे GJ01AB1234';
+               } else if (language === 'gujarati') {
+                   filterInput.placeholder = 'દા.ત. GJ01AB1234';
+               } else {
+                   filterInput.placeholder = 'e.g. GJ01AB1234';
+               }
+           }
+       }
+
+       // Direction selection
+       function selectDirection(direction) {
+           appState.direction = direction;
+           // Set up purpose buttons based on direction
+           setupPurposeButtons(direction);
+           showScreen('purposeScreen');
+       }
+
+       // Set up purpose buttons based on direction
+       function setupPurposeButtons(direction) {
+           const purposeButtons = document.getElementById('purposeButtons');
+           purposeButtons.innerHTML = '';
+           
+           if (direction === 'IN') {
+               purposeButtons.innerHTML = `
+                   <button class="purpose-btn purpose-inbound" onclick="selectPurpose('Material Delivery')">
+                       ${appState.language === 'hindi' ? 'सामग्री वितरण' : appState.language === 'gujarati' ? 'સામગ્રી વિતરણ' : 'Material Delivery'}
+                   </button>
+                   <button class="purpose-btn purpose-inbound" onclick="selectPurpose('Supplier Return')">
+                       ${appState.language === 'hindi' ? 'आपूर्तिकर्ता वापसी' : appState.language === 'gujarati' ? 'સપ્લાયર રિટર્ન' : 'Supplier Return'}
+                   </button>
+                   <button class="purpose-btn purpose-inbound" onclick="selectPurpose('Empty Vehicle')">
+                       ${appState.language === 'hindi' ? 'खाली वाहन' : appState.language === 'gujarati' ? 'ખાલી વાહન' : 'Empty Vehicle'}
+                   </button>
+               `;
+           } else {
+               purposeButtons.innerHTML = `
+                   <button class="purpose-btn purpose-outbound" onclick="selectPurpose('Finished Goods')">
+                       ${appState.language === 'hindi' ? 'तैयार माल' : appState.language === 'gujarati' ? 'પૂર્ણ માલ' : 'Finished Goods'}
+                   </button>
+                   <button class="purpose-btn purpose-outbound" onclick="selectPurpose('Customer Return')">
+                       ${appState.language === 'hindi' ? 'ग्राहक वापसी' : appState.language === 'gujarati' ? 'ગ્રાહક રિટર્ન' : 'Customer Return'}
+                   </button>
+                   <button class="purpose-btn purpose-outbound" onclick="selectPurpose('Empty Vehicle')">
+                       ${appState.language === 'hindi' ? 'खाली वाहन' : appState.language === 'gujarati' ? 'ખાલી વાહન' : 'Empty Vehicle'}
+                   </button>
+               `;
+           }
+       }
+
+       // Purpose selection
+       function selectPurpose(purpose) {
+           appState.purpose = purpose;
+           showScreen('vehicleScreen');
+       }
+
+       // Set demo vehicle number
+       function setDemoNumber() {
+           document.getElementById('vehicleNumber').value = 'GJ01AB1234';
+       }
+
+       // Submit vehicle number
+       function submitVehicleNumber() {
+           const vehicleNumber = document.getElementById('vehicleNumber').value.trim();
+           if (!vehicleNumber) {
+               alert(appState.language === 'hindi' ? 'कृपया वाहन नंबर दर्ज करें' : 
+                     appState.language === 'gujarati' ? 'કૃપા કરીને વાહન નંબર દાખલ કરો' : 
+                     'Please enter a vehicle number');
+               return;
+           }
+           
+           appState.vehicleNumber = vehicleNumber;
+           showScreen('weightScreen');
+           
+           // Simulate weight measurement
+           simulateWeightMeasurement();
+       }
+
+       // Simulate weight measurement
+       function simulateWeightMeasurement() {
+           const weightDisplay = document.getElementById('weightDisplay');
+           const weightStatus = document.getElementById('weightStatus');
+           const processWeightBtn = document.getElementById('processWeightBtn');
+           
+           // Disable the button during measurement
+           processWeightBtn.disabled = true;
+           
+           // Simulate weight measurement process
+           let weight = 0;
+           const interval = setInterval(() => {
+               weight += Math.floor(Math.random() * 1000);
+               if (weight >= 15250) {
+                   weight = 15250;
+                   clearInterval(interval);
+                   weightStatus.textContent = appState.language === 'hindi' ? 'वजन माप पूर्ण!' : 
+                                           appState.language === 'gujarati' ? 'વજન માપન પૂર્ણ!' : 
+                                           'Weight measurement complete!';
+                   processWeightBtn.disabled = false;
+                   
+                   // Set the final weight in app state
+                   appState.weight = weight;
+               }
+               weightDisplay.textContent = weight.toLocaleString() + ' KG';
+           }, 100);
+       }
+
+       // Process weight measurement
+       function processWeight() {
+           showScreen('inputMethodScreen');
+       }
+
+       // Input method selection
+       function selectInputMethod(method) {
+           if (method === 'voice') {
+               showScreen('voiceInputScreen');
+           } else if (method === 'bill') {
+               showScreen('billRecognitionScreen');
+           } else if (method === 'ai') {
+               showScreen('aiInteractionScreen');
+           }
+       }
+
+       // Start voice recognition
+       function startVoiceRecognition() {
+           const recordingIndicator = document.getElementById('recordingIndicator');
+           const startVoiceBtn = document.getElementById('startVoiceBtn');
+           const processVoiceBtn = document.getElementById('processVoiceBtn');
+           
+           recordingIndicator.style.display = 'flex';
+           startVoiceBtn.style.display = 'none';
+           
+           // Simulate voice recording process
+           setTimeout(() => {
+               recordingIndicator.style.display = 'none';
+               processVoiceBtn.style.display = 'block';
+               
+               // Set demo values
+               appState.supplier = 'ABC Suppliers';
+               appState.material = 'Ceramic Raw Material';
+           }, 3000);
+       }
+
+       // Process voice input
+       function processVoiceInput() {
+           showScreen('paymentScreen');
+       }
+
+       // Simulate bill upload
+       function simulateBillUpload() {
+           // Set demo values from bill
+           appState.supplier = 'XYZ Ceramic Supplies';
+           appState.material = 'Clay Material';
+           
+           // Show success message
+           alert(appState.language === 'hindi' ? 'बिल सफलतापूर्वक संसाधित!' : 
+                 appState.language === 'gujarati' ? 'બિલ સફળતાપૂર્વક પ્રક્રિયા કર્યો!' : 
+                 'Bill processed successfully!');
+           showScreen('paymentScreen');
+       }
+
+       // Simulate AI interaction
+       function simulateAIInteraction() {
+           // Set demo values from AI interaction
+           appState.supplier = 'Prime Material Traders';
+           appState.material = 'Glazing Chemicals';
+           
+           // Show success message
+           alert(appState.language === 'hindi' ? 'एआई इंटरैक्शन सफलतापूर्वक पूरा!' : 
+                 appState.language === 'gujarati' ? 'AI સંપર્ક સફળતાપૂર્વક પૂર્ણ!' : 
+                 'AI interaction completed successfully!');
+           showScreen('paymentScreen');
+       }
+
+       // Process payment
+       function processPayment(method) {
+           appState.charges = 100;
+           
+           // Update slip with current data
+           updateSlipData();
+           
+           showScreen('slipScreen');
+       }
+
+       // Update slip data with current information
+       function updateSlipData() {
+           document.getElementById('slipDateTime').textContent = new Date().toLocaleString();
+           document.getElementById('slipVehicle').textContent = appState.vehicleNumber;
+           document.getElementById('slipMaterial').textContent = appState.material || 'Not specified';
+           document.getElementById('slipSupplier').textContent = appState.supplier || 'Not specified';
+           document.getElementById('slipWeight').textContent = appState.weight.toLocaleString();
+           document.getElementById('slipDirection').textContent = appState.direction === 'IN' ? 'INBOUND' : 'OUTBOUND';
+           document.getElementById('slipCharges').textContent = `₹${appState.charges} (Paid)`;
+       }
+
+       // Process completion
+       function processCompletion() {
+           // Reset the application state
+           appState.direction = null;
+           appState.purpose = null;
+           appState.vehicleNumber = null;
+           appState.weight = 0;
+           appState.material = null;
+           appState.supplier = null;
+           appState.charges = 0;
+           
+           // Return to language selection
+           showScreen('languageScreen');
+       }
+
+       // Apply filters in history screen
+       function applyFilters() {
+           alert(appState.language === 'hindi' ? 'फ़िल्टर लागू किए गए (सिम्युलेटेड)' : 
+                 appState.language === 'gujarati' ? 'ફિલ્ટર્સ લાગુ (સિમ્યુલેટેડ)' : 
+                 'Filters applied (simulated)');
+       }
+
+       // Initialize the application when the DOM is loaded
+       document.addEventListener('DOMContentLoaded', initApp);
+   </script>
+</body>
+</html>
